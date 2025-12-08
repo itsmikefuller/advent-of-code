@@ -14,36 +14,6 @@ def main():
     part_2()
 
 
-class JunctionBox:
-    """Class representing a junction box."""
-    def __init__(self, position):
-        self.position = position
-        self.connections = set()
-
-    def __repr__(self):
-        return f"JB{self.position}"
-
-    def connect(self, other: 'JunctionBox'):
-        """Connect JunctionBoxes together."""
-        self.connections.add(other)
-        other.connections.add(self)
-
-    def circuit_size(self):
-        """Return circuit size: number of connections + ."""
-        return len(self.connections) + 1
-    
-
-def load_junction_boxes(filepath: str = os.path.join(DIRPATH, "input.txt")) -> list[JunctionBox]:
-    """Load input file into a list of tuples, e.g. [(1, 2, 3), (4, 5, 6), ...]."""
-    with open(filepath, 'r') as f:
-        lines = [line.replace('\n','') for line in f.readlines()]
-    junction_boxes = []
-    for line in lines:
-        position_str = line.split(",")
-        position_int = tuple(int(coord) for coord in position_str)
-        junction_boxes.append(JunctionBox(position_int))
-    return junction_boxes
-
 """
 Equipped with a new understanding of teleporter maintenance, you confidently step onto
 the repaired teleporter pad.
@@ -127,8 +97,27 @@ boxes which are closest together. Afterward, what do you get if you multiply tog
 the sizes of the three largest circuits?
 """
 
-def part_1(num_connections: int = 1000):
-    junction_boxes: list[JunctionBox] = load_junction_boxes()
+class JunctionBox:
+    """Class representing a junction box."""
+    def __init__(self, position):
+        self.position = position
+        self.connections = set()
+
+    def __repr__(self):
+        return f"JB{self.position}"
+
+    def connect(self, other: 'JunctionBox'):
+        """Connect JunctionBoxes together."""
+        self.connections.add(other)
+        other.connections.add(self)
+
+    def circuit_size(self):
+        """Return circuit size: number of connections + ."""
+        return len(self.connections) + 1
+
+
+def part_1(num_connections: int = 1000, input_file: str = "input.txt"):
+    junction_boxes: list[JunctionBox] = load_junction_boxes(os.path.join(DIRPATH, input_file))
     
     # Build map of connection lengths
     print("Building map of connection lengths...")
@@ -145,7 +134,7 @@ def part_1(num_connections: int = 1000):
     sorted_jbs = sorted_pairs_by_distance(connection_lengths)
 
     # Connect closest boxes
-    print("Conntecting JunctionBoxes...")
+    print("Connecting JunctionBoxes...")
     completed_connections = 0
     while completed_connections < num_connections:
         jb1, jb2 = next(sorted_jbs) # get next closest JunctionBoxes
@@ -161,12 +150,24 @@ def part_1(num_connections: int = 1000):
     for jb in junction_boxes:
         if jb not in visited:
             circuit = find_circuit(jb)
-            visited |= circuit # mark all boxes in the circuit
+            visited |= circuit # in-place union: add all JunctionBoxes in the circuit to visited
             circuits.add(frozenset(circuit))
     print("[DONE]")
 
     for circuit in sorted(circuits, key=len, reverse=True):
         print(f"Circuit (length = {len(circuit)}): {circuit}")
+
+
+def load_junction_boxes(filepath: str) -> list[JunctionBox]:
+    """Load input file into a list of JunctionBoxes, e.g. [JB(1, 2, 3), JB(4, 5, 6), ...]."""
+    with open(filepath, 'r') as f:
+        lines = [line.replace('\n','') for line in f.readlines()]
+    junction_boxes = []
+    for line in lines:
+        position_str = line.split(",")
+        position_int = tuple(int(coord) for coord in position_str)
+        junction_boxes.append(JunctionBox(position_int))
+    return junction_boxes
 
 
 def find_circuit(box: JunctionBox) -> set[JunctionBox]:
@@ -192,7 +193,17 @@ def distance(box1: JunctionBox, box2: JunctionBox) -> float:
 
 
 """
-ADD PART 2 DETAILS HERE
+The Elves were right; they definitely don't have enough extension cables. You'll need to keep
+connecting junction boxes together until they're all in one large circuit.
+
+Continuing the above example, the first connection which causes all of the junction boxes to
+form a single circuit is between the junction boxes at 216,146,977 and 117,168,530. The Elves
+need to know how far those junction boxes are from the wall so they can pick the right extension
+cable; multiplying the X coordinates of those two junction boxes (216 and 117) produces 25272.
+
+Continue connecting the closest unconnected pairs of junction boxes together until they're all
+in the same circuit. What do you get if you multiply together the X coordinates of the last two
+junction boxes you need to connect?
 """
 
 def part_2():
