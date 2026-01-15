@@ -95,7 +95,7 @@ def min_number_button_presses(machine: Machine) -> int:
                     machine.switch(light_idx)
                 # Check if pattern matched
                 # print(f'After presses: {machine.current_lights}')
-                if all(machine.current_lights[i] == machine.lights_to_match[i] for i in range(num_lights)):
+                if machine.current_lights == machine.lights_to_match:
                     # print(f'Found match pressing {k} buttons: {buttons_subset}')
                     return k
     print('Found no combination of button presses.')
