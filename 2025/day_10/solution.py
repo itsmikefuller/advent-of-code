@@ -82,7 +82,6 @@ def parse_machine(machine: str) -> Machine:
 def min_number_button_presses(machine: Machine) -> int:
     """Brute force algorithm to determine the least number of button presses to start a machine."""
     num_buttons = len(machine.buttons)
-    num_lights = len(machine.current_lights)
     for k in range(num_buttons + 1):
         # Loop through each possibility of k button presses
         for buttons_subset in combinations(machine.buttons, k):
