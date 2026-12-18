@@ -17,14 +17,18 @@ def main():
     # Test Part 2
     test_forest = create_forest(test=True)
     num_squares_rotated = sum([
-        number_of_rotated_trees(test_forest, size) 
+        number_of_trees(test_forest, size, rotate=True) 
         for size in range(2, len(test_forest) + 1)
     ])
     print(f"Total number of rotated squares: {num_squares_rotated}")
     assert num_squares_rotated == 196
     
     # Part 2 - number of squares (rotated)
-    # TODO
+    num_rotated_squares = sum([
+        number_of_trees(forest, size, rotate=True)
+        for size in range(2, len(forest) + 1)
+    ])
+    print(f"Total number of rotated squares: {num_rotated_squares}")
 
 
 def create_forest(test: bool = False) -> list[list[bool]]:
@@ -37,23 +41,19 @@ def create_forest(test: bool = False) -> list[list[bool]]:
         return [[(char == "#") for char in line] for line in f.readlines()]
 
 
-def number_of_trees(forest: list[list[bool]], size: int) -> int:
+def number_of_trees(forest: list[list[bool]], size: int, rotate: bool = False) -> int:
     """Return the number of trees of the given size in the forest."""
     return sum([
         all([
-            forest[row][col],
-            forest[row][col + size - 1],
-            forest[row + size - 1][col],
-            forest[row + size - 1][col + size - 1]
+            forest[row][col + i],
+            forest[row + i][col + size - 1],
+            forest[row + size - 1 - i][col],
+            forest[row + size - 1][col + size - 1 - i]
         ])
         for row in range(len(forest) - size + 1)
         for col in range(len(forest) - size + 1)
+        for i in range((size - 1) if rotate else 1)
     ])
-
-
-def number_of_rotated_trees(forest: list[list[bool]], size: int) -> int:
-    """Return the number of trees of the given size in the forest, rotated by any amount."""
-    # TODO
 
 
 if __name__ == "__main__":
