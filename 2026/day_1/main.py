@@ -16,12 +16,12 @@ def main():
         ids_counter = Counter(ids_list)
     most_common_ids = ids_counter.most_common(3)
     most_common_ids_multiple = most_common_ids[0][0] * most_common_ids[1][0] * most_common_ids[2][0]
-    print(f"Multiple of top 3 ids: {most_common_ids_multiple}")
+    print(f"Multiple of 3 most common ids: {most_common_ids_multiple}")
 
     # Part 2 - least common IDs
     least_common_ids = ids_counter.most_common()[:-4:-1]
     least_common_ids_multiple = least_common_ids[0][0] * least_common_ids[1][0] * least_common_ids[2][0]
-    print(f"Multiple of least common 3 ids: {least_common_ids_multiple}")
+    print(f"Multiple of 3 least common ids: {least_common_ids_multiple}")
 
 
 if __name__ == "__main__":
