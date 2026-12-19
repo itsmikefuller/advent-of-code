@@ -23,8 +23,7 @@ def create_barcodes(test: bool = False) -> list[str]:
     this_folder = os.path.dirname(os.path.abspath(__file__))
     puzzle_input = os.path.join(this_folder, f"{"test_" if test else ""}input.txt")
     with open(puzzle_input, "r") as f:
-        barcodes = [line.strip() for line in f.readlines()]
-    return barcodes
+        return [line.strip() for line in f.readlines()]
 
 
 def find_instruction_length(barcode: str) -> int:
