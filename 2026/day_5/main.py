@@ -47,7 +47,6 @@ def main(test=False):
         possible_values |= new_possible_values
         possible_values_size_after = len(possible_values)
         possible_values_size_change = possible_values_size_after - possible_values_size_before
-        microwave.reset()
     print(f"Sum of all possible values up to {MAX_DIGITS} digits: {sum(possible_values)}")
 
 
