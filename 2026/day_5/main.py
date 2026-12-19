@@ -30,7 +30,25 @@ def main(test=False):
         microwave.reset()
     print(f"Possible values after {NUM_INSTRUCTIONS} instructions:")
     print(sorted(possible_values))
-    print(f"Sum of all possible values: {sum(possible_values)}")
+    print(f"Sum of all possible values using {NUM_INSTRUCTIONS} instructions: {sum(possible_values)}")
+
+    # Part 2
+    MAX_DIGITS = 4
+    possible_values: set = {0}
+    possible_values_size_change = 1
+    while possible_values_size_change > 0:
+        possible_values_size_before = len(possible_values)
+        new_possible_values = {
+            value
+            for instruction in microwave.instructions
+            for value in [instruction(starting_value) for starting_value in possible_values]
+            if len(str(value)) <= MAX_DIGITS
+        }
+        possible_values |= new_possible_values
+        possible_values_size_after = len(possible_values)
+        possible_values_size_change = possible_values_size_after - possible_values_size_before
+        microwave.reset()
+    print(f"Sum of all possible values up to {MAX_DIGITS} digits: {sum(possible_values)}")
 
 
 @dataclass
