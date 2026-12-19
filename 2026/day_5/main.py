@@ -3,7 +3,7 @@ Advent of Code 2026: Day 5
 adventofcode.com/2026/day/5
 """
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from itertools import product
 
 TEST_INPUT = "[9] [*9] [/2] [1->9] [oct] [bksp]"
@@ -54,9 +54,9 @@ def main(test=False):
 class Microwave:
     instructions_to_program: list[str]
     value: int = 0
+    instructions: list[Callable[[int], int]] = field(default_factory=list)
     
     def __post_init__(self):
-        self.instructions: list[Callable[[int], int]] = []
         for instruction in self.instructions_to_program:
             if "->" in instruction:
                 before_char = instruction.split("->")[0]
