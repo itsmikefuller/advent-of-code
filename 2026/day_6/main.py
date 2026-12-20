@@ -1,6 +1,8 @@
 """
 Advent of Code 2026: Day 6
 adventofcode.com/2026/day/6
+
+Learning outcomes: graphs (BFS)
 """
 import os
 
@@ -17,11 +19,15 @@ def main(test: bool = False):
             for num, connections in undirected_adjacency_list.items() 
             if len(connections) in (2, 3)
         ]
+        print(grid_borders)
         undirected_adjacency_list = remove_grid_borders_from_adjacency_list(
             adjacency_list=undirected_adjacency_list, 
             remove=grid_borders
         )
     print(f"Middle number: {undirected_adjacency_list}")
+
+    # Part 2 - find coordinates of 2026
+    # TODO
     
 
 def create_adjacency_list(test: bool = False) -> dict[int, list[int]]:

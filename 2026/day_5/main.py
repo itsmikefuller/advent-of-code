@@ -1,6 +1,8 @@
 """
 Advent of Code 2026: Day 5
 adventofcode.com/2026/day/5
+
+Learning outcomes: late binding (need to define static factors in keyword args)
 """
 from collections.abc import Callable
 from dataclasses import dataclass, field
