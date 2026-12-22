@@ -44,18 +44,17 @@ def main(test: bool = False):
     # Reset adjacency list
     undirected_adjacency_list = create_undirected_adjacency_list(adjacency_list)
     
-    # BFS function to find the shortest path between two nodes in a graph
+    # Breadth-first search function to find the shortest path between two nodes in adjacency list
     def bfs(graph, node, target):
-        # These lists should not be global. At each call of BFS, they should reset
-        visited = {}  # Use a dict so you can store where the visit came from
-        queue = deque()    # Use a deque to not lose efficiency with pop(0)
+        visited = {}
+        queue = deque()
 
         visited[node] = None
         queue.append(node)
         
         while queue:
             m = queue.popleft() 
-            if m == target:  # Bingo!
+            if m == target:
                 # Extract path from visited information
                 path = []
                 while m:
@@ -67,16 +66,16 @@ def main(test: bool = False):
                     visited[neighbour] = m  # Remember where we came from
                     queue.append(neighbour)
 
-    # Show the path from 2026 to 1, 2, and 3
+    # Show the path from 2026 to 1, 2, and 3 respectively
     def path_from_2026_to_target(target):
         path = bfs(undirected_adjacency_list, 2026, target)
         print(f"Length of path from 2026 to {target}: {len(path) - 1}")
-        print(path)  # Subtract 1 to get the number of edges
+        print(path)
     path_from_2026_to_target(1)
     path_from_2026_to_target(2)
     path_from_2026_to_target(3)
 
-    # Sketch of grid for visualisation (see images)
+    # See sketch of grid in day_6 folder - manually found
     print("Location of 2026: (41, 37)")
 
 
