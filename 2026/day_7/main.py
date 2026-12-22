@@ -20,6 +20,11 @@ def main(test: bool = False):
     # Part 1 - find SHOVEL coordinates
     print(coordinates_map["SHOVEL"])
 
+    # Part 2 - find X coordinates
+    # for k, v in sorted(coordinates_map.items()):
+    #     print(k, v)
+    print(coordinates_map["X"])
+
 
 def create_instructions(test: bool = False) -> list[str]:
     """Create a list of instructions from the input file."""
@@ -79,11 +84,11 @@ def update_between_coordinates(coordinates_map, instruction) -> dict[str, tuple[
     if "between" in instruction:
         middle_node = instruction.split(" is between ")[0]
         between_node_1, between_node_2 = instruction.split(" is between ")[1].split(" and ")
-        if any([
-            between_node_1 in coordinates_map and middle_node in coordinates_map,
-            between_node_1 in coordinates_map and middle_node in coordinates_map,
-            between_node_1 in coordinates_map and between_node_2 in coordinates_map
-        ]):
+        if (
+            (between_node_1 in coordinates_map and middle_node in coordinates_map)
+            or (between_node_2 in coordinates_map and middle_node in coordinates_map)
+            or (between_node_1 in coordinates_map and between_node_2 in coordinates_map)
+        ):
             if middle_node not in coordinates_map:
                 return {
                     middle_node: (
@@ -94,15 +99,15 @@ def update_between_coordinates(coordinates_map, instruction) -> dict[str, tuple[
             elif between_node_1 not in coordinates_map:
                 return {
                     between_node_1: (
-                        coordinates_map[middle_node][0] - (coordinates_map[between_node_2][0] - coordinates_map[middle_node][0]) / 2,
-                        coordinates_map[middle_node][1] - (coordinates_map[between_node_2][1] - coordinates_map[middle_node][1]) / 2
+                        2 * coordinates_map[middle_node][0] - coordinates_map[between_node_2][0],
+                        2 * coordinates_map[middle_node][1] - coordinates_map[between_node_2][1]
                     )
                 }
             elif between_node_2 not in coordinates_map:
                 return {
                     between_node_2: (
-                        coordinates_map[middle_node][0] + (coordinates_map[middle_node][0] - coordinates_map[between_node_1][0]) / 2,
-                        coordinates_map[middle_node][1] + (coordinates_map[middle_node][1] - coordinates_map[between_node_1][1]) / 2
+                        2 * coordinates_map[middle_node][0] - coordinates_map[between_node_1][0],
+                        2 * coordinates_map[middle_node][1] - coordinates_map[between_node_1][1]
                     )
                 }
     return {}
