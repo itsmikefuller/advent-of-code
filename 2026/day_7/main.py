@@ -1,5 +1,4 @@
-"""
-Advent of Code 2026: Day 7
+"""Advent of Code 2026: Day 7
 adventofcode.com/2026/day/7
 """
 import os
