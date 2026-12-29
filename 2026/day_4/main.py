@@ -7,14 +7,11 @@ import os
 
 def main():
     # Part 1
-    barcodes = create_barcodes()
-    num_instructions_required = 0
-    for barcode in barcodes:
-        num_instructions_required += find_instruction_length(barcode)
-    print(f"Part 1: Total number of instructions required: {num_instructions_required}")
+    barcodes: list[str] = create_barcodes()
+    print(f"Part 1: Total number of instructions required: {sum(find_instruction_length(barcode) for barcode in barcodes)}")
 
     # Part 2
-    giant_barcode = "".join(barcodes)
+    giant_barcode: str = "".join(barcodes)
     print(f"Part 2: Total number of instructions required: {find_instruction_length(giant_barcode)}")
 
 

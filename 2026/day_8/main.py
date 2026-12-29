@@ -15,9 +15,9 @@ TEST_PARAMS = {
 }
 
 
-def algorithm(seed: str, password_start: int, password_length: int, add_100_tn: bool = False) -> str:
+def slow_algorithm(seed: str, password_start: int, password_length: int) -> str:
     """Run the algorithm on the given seed and parameters."""
-    string_length_required = password_start + (100_000_000_000_000 if add_100_tn else 0) + password_length - 1
+    string_length_required = password_start + password_length - 1
     string_length_reached = False
     step = 0
     current_string = seed
@@ -31,10 +31,15 @@ def algorithm(seed: str, password_start: int, password_length: int, add_100_tn: 
     print(f"Password: {password}")
 
 
+def fast_algorithm():
+    # TODO
+    pass
+
+
 if __name__ == "__main__":
     # Part 1
-    algorithm(**TEST_PARAMS)
-    algorithm(**PARAMS)
+    slow_algorithm(**TEST_PARAMS)
+    slow_algorithm(**PARAMS)
 
     # Part 2
-    algorithm(**TEST_PARAMS, add_100_tn=True)
+    # TODO
